@@ -363,13 +363,12 @@ const SandboxContent = () => {
 // checkpoints the context and disposes the isolate. Hit Run again → count
 // resumes from the checkpoint. The callable RECOMPILES on wake (cheap;
 // the data survives, the code doesn't).
-const DEFAULT_HIBERNATION_SOURCE = `// Anything you assign to globalThis is structured-cloneable, so it
-// survives hibernation + wake. (Arrow function 'this' is unreliable
-// under strict-mode bundling — use globalThis for the demo.)
-({ args }) => {
-  globalThis.count = (globalThis.count ?? 0) + 1;
-  globalThis.lastRunAt = Date.now();
-  return { count: globalThis.count, lastRunAt: globalThis.lastRunAt };
+const DEFAULT_HIBERNATION_SOURCE = `// Checkpoints preserve cloneable properties on the context's this object.
+// The worker's globalThis is separate from this context.
+() => {
+  this.count = (this.count ?? 0) + 1;
+  this.lastRunAt = Date.now();
+  return { count: this.count, lastRunAt: this.lastRunAt };
 }`;
 
 type HibernationRunResponse =
