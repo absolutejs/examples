@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AbsoluteJS CRM Example — HTML</title>
-    <link rel="stylesheet" href="/dist/css/crm-demo.css" />
+    <link rel="stylesheet" href="../../styles/indexes/crm-demo.css" />
   </head>
   <body>
     <div class="crm-page">
@@ -104,29 +104,32 @@
             '<p style="color: var(--muted)">No leads yet — submit the form to see one land here.</p>';
           return;
         }
-        container.innerHTML = contacts
-          .map((c) => {
-            const name =
-              (c.firstName || "") + (c.lastName ? " " + c.lastName : "") ||
+        container.replaceChildren(
+          ...contacts.map((contact) => {
+            const article = document.createElement("article");
+            article.className = "crm-contact";
+            const time = document.createElement("span");
+            time.className = "crm-contact__time";
+            time.textContent = formatRelativeTime(contact.createdAt);
+            const name = document.createElement("div");
+            name.className = "crm-contact__name";
+            name.textContent =
+              [contact.firstName, contact.lastName].filter(Boolean).join(" ") ||
               "(unnamed)";
-            const meta = [c.email || "—", c.phone, c.company]
+            const meta = document.createElement("div");
+            meta.className = "crm-contact__meta";
+            meta.textContent = [
+              contact.email || "—",
+              contact.phone,
+              contact.company,
+            ]
               .filter(Boolean)
               .join(" · ");
-            return (
-              '<article class="crm-contact">' +
-              '<span class="crm-contact__time">' +
-              formatRelativeTime(c.createdAt) +
-              "</span>" +
-              '<div class="crm-contact__name">' +
-              name +
-              "</div>" +
-              '<div class="crm-contact__meta">' +
-              meta +
-              "</div>" +
-              "</article>"
-            );
-          })
-          .join("");
+            article.append(time, name, meta);
+
+            return article;
+          }),
+        );
       };
 
       const refresh = async () => {

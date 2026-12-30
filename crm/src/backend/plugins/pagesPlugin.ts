@@ -9,8 +9,7 @@ import { handleAngularPageRequest } from "@absolutejs/absolute/angular";
 import { handleReactPageRequest } from "@absolutejs/absolute/react";
 import { handleSveltePageRequest } from "@absolutejs/absolute/svelte";
 import { handleVuePageRequest } from "@absolutejs/absolute/vue";
-import { join } from "node:path";
-import { file } from "bun";
+import htmx from "htmx.org/dist/htmx.min.js" with { type: "text" };
 import { ReactCRMDemo } from "../../frontend/react/pages/ReactCRMDemo";
 import type SvelteCRMDemo from "../../frontend/svelte/pages/SvelteCRMDemo.svelte";
 import type VueCRMDemo from "../../frontend/vue/pages/VueCRMDemo.vue";
@@ -23,22 +22,9 @@ export const pagesPlugin = (manifest: Record<string, string>) =>
     .get(
       "/htmx/htmx.min.js",
       () =>
-        new Response(
-          file(
-            join(
-              process.cwd(),
-              "node_modules",
-              "htmx.org",
-              "dist",
-              "htmx.min.js",
-            ),
-          ),
-          {
-            headers: {
-              "Content-Type": "application/javascript; charset=utf-8",
-            },
-          },
-        ),
+        new Response(htmx, {
+          headers: { "Content-Type": "application/javascript; charset=utf-8" },
+        }),
     )
     .get("/react", () =>
       handleReactPageRequest({

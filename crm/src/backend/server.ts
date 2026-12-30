@@ -227,12 +227,31 @@ const crmRoutes = new Elysia()
       ok: true,
     };
   })
-  .get(CRM_RECENT_CONTACTS_ROUTE, async () => {
+  .get(CRM_RECENT_CONTACTS_ROUTE, async ({ headers, set }) => {
     const records = await localEntityStore.list();
     const contacts = records
       .map(recordToSavedContact)
       .sort((a, b) => b.createdAt - a.createdAt)
       .slice(0, 20);
+
+    set.headers.vary = "HX-Request";
+    if (headers["hx-request"] === "true") {
+      set.headers["content-type"] = "text/html; charset=utf-8";
+      if (!contacts.length) return "<p>No leads yet.</p>";
+
+      return contacts
+        .map((contact) => {
+          const name = [contact.firstName, contact.lastName]
+            .filter(Boolean)
+            .join(" ");
+          const meta = [contact.email, contact.phone, contact.company]
+            .filter(Boolean)
+            .join(" · ");
+
+          return `<article class="crm-contact"><div class="crm-contact__name">${Bun.escapeHTML(name)}</div><div class="crm-contact__meta">${Bun.escapeHTML(meta)}</div></article>`;
+        })
+        .join("");
+    }
 
     return {
       contacts,

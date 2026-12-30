@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AbsoluteJS CRM Example — HTMX</title>
-    <link rel="stylesheet" href="/dist/css/crm-demo.css" />
+    <link rel="stylesheet" href="../../styles/indexes/crm-demo.css" />
     <script src="/htmx/htmx.min.js"></script>
   </head>
   <body>
@@ -45,8 +45,8 @@
             <form
               class="crm-form"
               hx-post="/api/leads"
-              hx-ext="json-enc"
-              hx-on::after-request="if(event.detail.successful){this.reset();htmx.trigger('#recent-contacts','refresh');}"
+              hx-swap="none"
+              hx-on::after-request="if(event.detail.successful){this.reset();htmx.trigger(document.body,'refresh');}"
             >
               <div class="crm-form__row">
                 <label>

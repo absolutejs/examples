@@ -16,3 +16,9 @@ Visit `http://localhost:3000` for the framework picker. Each page submits to the
 - `createVoiceLeadCapturePathway`-style flow but as a plain HTML form per framework
 - Shared brand styles in `src/frontend/styles/indexes/crm-demo.css`
 - Shared types + framework metadata in `src/shared/demo.ts`
+
+## Compiled HTML and HTMX smoke check
+
+Start the compiled server in an empty directory. Visit `/htmx` and `/html` and submit a different lead on each page. Both pages should load the built stylesheet, keep the form visible and display the new contact without a reload. The HTMX script is bundled from the installed package. Requests to `/api/recent-contacts` with `HX-Request: true` receive escaped HTML fragments. Other requests receive JSON.
+
+This check passed in Chromium on Linux x64 for JIT, standalone AOT and shared AOT with the local Bun 1.5 candidate, AbsoluteJS a76df54d and Elysia 2.0.0-rc.1. These were disposable test dependencies. The example retains its original lockfile.
