@@ -25,6 +25,10 @@ import {
   type SavedContact,
 } from "../../../../shared/demo";
 
+export type Context = Record<never, never>;
+
+const POLL_INTERVAL_MS = 5_000;
+
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
@@ -52,17 +56,25 @@ export class AngularCRMDemo implements OnInit {
   private readonly timers = useTimers();
 
   trackById = (_index: number, item: SavedContact) => item.id;
-  formatTime = (ms: number) => formatRelativeTime(ms);
+  formatTime = (milliseconds: number) => formatRelativeTime(milliseconds);
 
   ngOnInit() {
     if (!this.browser) return;
     void this.refresh();
     // useTimers clears the polling interval automatically on destroy.
-    this.timers.setInterval(() => void this.refresh(), 5_000);
+    this.timers.setInterval(() => void this.refresh(), POLL_INTERVAL_MS);
   }
 
   updateField(key: keyof LeadFormPayload, event: Event) {
-    const { value } = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const { target } = event;
+    if (
+      !(
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement
+      )
+    )
+      return;
+    const { value } = target;
     this.form.update((current) => ({ ...current, [key]: value }));
   }
 

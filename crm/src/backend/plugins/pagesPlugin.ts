@@ -10,6 +10,7 @@ import { handleReactPageRequest } from "@absolutejs/absolute/react";
 import { handleSveltePageRequest } from "@absolutejs/absolute/svelte";
 import { handleVuePageRequest } from "@absolutejs/absolute/vue";
 import htmx from "htmx.org/dist/htmx.min.js" with { type: "text" };
+import type * as AngularCRMPage from "../../frontend/angular/pages/angular-crm-demo/angular-crm-demo";
 import { ReactCRMDemo } from "../../frontend/react/pages/ReactCRMDemo";
 import type SvelteCRMDemo from "../../frontend/svelte/pages/SvelteCRMDemo.svelte";
 import type VueCRMDemo from "../../frontend/vue/pages/VueCRMDemo.vue";
@@ -58,7 +59,7 @@ export const pagesPlugin = (manifest: Record<string, string>) =>
     .get("/html", () => handleHTMLPageRequest(asset(manifest, "HtmlCRMDemo")))
     .get("/htmx", () => handleHTMXPageRequest(asset(manifest, "HtmxCRMDemo")))
     .get("/angular", async () =>
-      handleAngularPageRequest({
+      handleAngularPageRequest<AngularCRMPage.Context>({
         headTag: generateHeadElement({
           cssPath: asset(manifest, "CrmDemoCSS"),
           title: "AbsoluteJS CRM Example — Angular",

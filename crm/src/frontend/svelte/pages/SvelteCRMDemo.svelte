@@ -17,6 +17,8 @@
     type SavedContact,
   } from "../../../shared/demo";
 
+  export let cssPath: string | undefined = undefined;
+
   let form: LeadFormPayload = emptyLead();
   let submitting = false;
   let status: { kind: "success" | "error"; message: string } | null = null;
@@ -56,6 +58,13 @@
     await refresh();
   };
 </script>
+
+<svelte:head>
+  <title>AbsoluteJS CRM Example — Svelte</title>
+  {#if cssPath}
+    <link rel="stylesheet" href={cssPath} />
+  {/if}
+</svelte:head>
 
 <div class="crm-page">
   <div class="crm-shell">
