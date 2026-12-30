@@ -1,7 +1,9 @@
-import { CommonModule } from "@angular/common";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
+  PLATFORM_ID,
   OnInit,
   signal,
 } from "@angular/core";
@@ -46,12 +48,14 @@ export class AngularCRMDemo implements OnInit {
   } | null>(null);
   readonly contacts = signal<SavedContact[]>([]);
 
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly timers = useTimers();
 
   trackById = (_index: number, item: SavedContact) => item.id;
   formatTime = (ms: number) => formatRelativeTime(ms);
 
   ngOnInit() {
+    if (!this.browser) return;
     void this.refresh();
     // useTimers clears the polling interval automatically on destroy.
     this.timers.setInterval(() => void this.refresh(), 5_000);

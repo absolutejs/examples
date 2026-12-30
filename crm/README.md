@@ -22,3 +22,9 @@ Visit `http://localhost:3000` for the framework picker. Each page submits to the
 Start the compiled server in an empty directory. Visit `/htmx` and `/html` and submit a different lead on each page. Both pages should load the built stylesheet, keep the form visible and display the new contact without a reload. The HTMX script is bundled from the installed package. Requests to `/api/recent-contacts` with `HX-Request: true` receive escaped HTML fragments. Other requests receive JSON.
 
 This check passed in Chromium on Linux x64 for JIT, standalone AOT and shared AOT with the local Bun 1.5 candidate, AbsoluteJS a76df54d and Elysia 2.0.0-rc.1. These were disposable test dependencies. The example retains its original lockfile.
+
+## Angular SSR and polling
+
+Contact polling starts in the browser. During server rendering there is no browser origin for the relative API URL. To check a compiled server, request `/angular` directly and verify that it contains the lead capture form with no unhandled rejection in the server log. In a browser, verify two successful requests to `/api/recent-contacts` over six seconds, then submit a lead and check that it appears in the list.
+
+This passed in Chromium against the Linux JIT build with AbsoluteJS 5725b6f8 and Elysia 2.0.0-rc.1. The example also passed its locked build and typecheck.
